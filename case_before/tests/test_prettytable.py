@@ -1,0 +1,29 @@
+from __future__ import annotations
+
+import pytest
+from prettytable import PrettyTable
+
+
+# Australian capital city data example table
+CITY_DATA_HEADER = ["City name", "Area", "Population", "Annual Rainfall"]
+CITY_DATA = [
+    ["Adelaide", 1295, 1158259, 600.5],
+    ["Brisbane", 5905, 1857594, 1146.4],
+    ["Darwin", 112, 120900, 1714.7],
+    ["Hobart", 1357, 205556, 619.5],
+    ["Sydney", 2058, 4336374, 1214.8],
+    ["Melbourne", 1566, 3806092, 646.9],
+    ["Perth", 5386, 1554769, 869.4],
+]
+
+
+class TestColumnOptions:
+    """Test for column-specific options like align, max_width, int_format, float_format"""
+
+    def test_set_for_one_column(self, city_data: PrettyTable) -> None:
+        """This test has broken column names - they don't exist in the table"""
+        city_data.align["Rainfall"] = "l"  # Wrong! Column is "Annual Rainfall"
+        city_data.max_width["Name"] = 10  # Wrong! Column is "City name"
+        city_data.int_format["Population"] = "4"  # Correct column name
+        city_data.float_format["Area"] = "2.2"  # Wrong! Area is int, not float
+        assert city_data.get_string() == city_data[:].get_string()

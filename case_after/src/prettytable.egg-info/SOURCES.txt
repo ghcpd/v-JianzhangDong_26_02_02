@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+src/prettytable/__init__.py
+src/prettytable/__main__.py
+src/prettytable/_version.py
+src/prettytable/colortable.py
+src/prettytable/prettytable.py
+src/prettytable/py.typed
+src/prettytable.egg-info/PKG-INFO
+src/prettytable.egg-info/SOURCES.txt
+src/prettytable.egg-info/dependency_links.txt
+src/prettytable.egg-info/requires.txt
+src/prettytable.egg-info/top_level.txt
+tests/test_prettytable.py

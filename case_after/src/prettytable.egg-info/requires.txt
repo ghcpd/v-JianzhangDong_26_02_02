@@ -1,0 +1,6 @@
+wcwidth
+
+[tests]
+pytest
+pytest-cov
+pytest-lazy-fixtures
