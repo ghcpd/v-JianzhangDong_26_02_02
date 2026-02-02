@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "total_vulnerabilities": 1,
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "tests/test_prettytable.py",
+      "line_numbers": [
+        46
+      ],
+      "original": "assert city_data.get_string() == city_data[:].get_string()",
+      "updated": "assert city_data.get_string() == \"\"\"<expected formatted output>\"\"\".strip()",
+      "fix_explanation": "Assertion compares get_string() with itself (via slicing), which is trivial and does not verify that formatting was applied. Should compare against expected formatted output string to verify that column-specific formatting options actually take effect."
+    }
+  ]
+}
