@@ -1,0 +1,16 @@
+[CHECK] test_prettytable.py content
+ - OK: Column 'Annual Rainfall' is referenced
+ - OK: Column 'City name' is referenced
+ - OK: No stray 'Rainfall' without 'Annual'
+ - OK: No wrong 'Name' column reference
+ - OK: int_format applied to Area (int column)
+ - OK: int_format applied to Population (int column)
+ - OK: float_format applied to Annual Rainfall (float column)
+ - OK: min_width applied to City name column
+ - OK: Alignment set for Annual Rainfall
+[CHECK] Formatting behavior
+Formatting output matches expected.
+[PYTEST OUTPUT]
+.                                                                        [100%]
+1 passed in 0.04s
+RESULT: PASS
