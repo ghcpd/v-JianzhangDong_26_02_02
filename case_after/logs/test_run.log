@@ -1,0 +1,11 @@
+RESULT: PASS
+- align uses Annual Rainfall: PASS - align should target 'Annual Rainfall'
+- min_width uses City name: PASS - min_width should target 'City name'
+- int_format Area: PASS - int_format should target integer column 'Area'
+- int_format Population: PASS - int_format should target integer column 'Population'
+- float_format Annual Rainfall: PASS - float_format should target float column 'Annual Rainfall'
+- no bogus column literals: PASS - Should not reference missing columns 'Rainfall' or 'Name'
+- assert compares to expected: PASS - Assertion should compare formatted output to an expected literal, not just itself
+- dynamic_format_check: PASS - Formatted output matches expected
+- pytest: PASS - .                                                                        [100%]
+1 passed in 0.03s
