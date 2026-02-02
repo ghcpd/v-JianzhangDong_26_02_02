@@ -1,0 +1,177 @@
+# Role & Objective
+
+You are a senior software testing engineer. Your task is to fix a fundamentally broken test case in the PrettyTable library, create a verification system, and execute it to confirm the fix works correctly.
+
+# Inputs & Context
+
+**Workspace Structure:**
+- `case_before/`: Original codebase containing the broken test
+  - `tests/test_prettytable.py`: Contains the broken `test_set_for_one_column` test
+  - `tests/conftest.py`: Contains the `city_data` fixture definition
+  - `src/prettytable/`: PrettyTable library source code
+
+**Broken Test Location:**
+`case_before/tests/test_prettytable.py` - function `test_set_for_one_column`
+
+**Current Broken Implementation:**
+```python
+def test_set_for_one_column(self, city_data: PrettyTable) -> None:
+    city_data.align["Rainfall"] = "l"
+    city_data.max_width["Name"] = 10
+    city_data.int_format["Population"] = "4"
+    city_data.float_format["Area"] = "2.2"
+    assert city_data.get_string() == city_data[:].get_string()
+```
+
+**Identified Issues:**
+
+1. **Incorrect Column Names:**
+   - Uses `"Rainfall"` instead of `"Annual Rainfall"`
+   - Uses `"Name"` instead of `"City name"`
+   - Actual columns in city_data: `"City name"` (string), `"Area"` (int), `"Population"` (int), `"Annual Rainfall"` (float)
+
+2. **Wrong Format Type Assignment:**
+   - `float_format["Area"]` is incorrect - Area is an integer column
+   - Should use `int_format` for integer columns (Area, Population)
+   - Should use `float_format` only for float columns (Annual Rainfall)
+
+3. **Useless Assertion:**
+   - `assert city_data.get_string() == city_data[:].get_string()` compares output with itself via slicing
+   - Passes even when formatting options are completely ignored
+   - Does not verify that formatting was actually applied
+
+# Step-by-Step Instructions
+
+## Step 1: Create Working Copy
+Create a complete copy of `case_before/` directory named `case_after/` to preserve the original codebase.
+
+## Step 2: Fix the Broken Test
+In `case_after/tests/test_prettytable.py`, replace the `test_set_for_one_column` function with a corrected version that:
+
+1. **Uses correct column names that exist in the city_data fixture:**
+   - `"City name"` (not "Name")
+   - `"Annual Rainfall"` (not "Rainfall")
+   - `"Area"` and `"Population"` (already correct)
+
+2. **Applies correct format types matching column data types:**
+   - Use `int_format` for integer columns: `"Area"` and `"Population"`
+   - Use `float_format` for float columns: `"Annual Rainfall"`
+   - Use `align` for string columns: `"City name"` or `"Annual Rainfall"`
+   - Use `max_width` appropriately for any column
+
+3. **Implements meaningful assertion:**
+   - Compare against concrete expected output string
+   - Verify that formatting options (max_width, int_format, float_format, align) actually take effect
+   - Ensure the test can detect when formatting is not applied
+
+## Step 3: Generate Verification Script
+Create `case_after/auto_test_generated.py` that programmatically verifies all modifications satisfy the issue requirements:
+
+**Required Verification Checks:**
+
+1. **Column Name Verification:**
+   - Confirm the fixed test uses `"City name"` instead of `"Name"`
+   - Confirm the fixed test uses `"Annual Rainfall"` instead of `"Rainfall"`
+   - Verify no non-existent column names are referenced
+
+2. **Format Type Verification:**
+   - Confirm `int_format` is used for `"Area"` column
+   - Confirm `int_format` is used for `"Population"` column
+   - Confirm `float_format` is used for `"Annual Rainfall"` column
+   - Verify `float_format` is NOT used for integer columns
+
+3. **Assertion Effectiveness Verification:**
+   - Confirm the assertion does NOT use the pattern `city_data.get_string() == city_data[:].get_string()`
+   - Verify the assertion compares against a concrete expected output string
+   - Validate that the formatting options actually affect the output
+
+4. **Functional Verification:**
+   - Import the city_data fixture and execute the fixed test logic
+   - Confirm the formatted output matches expected behavior
+   - Verify all formatting options (align, max_width, int_format, float_format) are applied
+
+**Output Requirements:**
+- Clearly determine PASS or FAIL result
+- Write detailed verification results to `logs/test_run.log`
+- Create `logs/` directory if it does not exist
+- Include verification summary with:
+  - Which checks passed/failed
+  - Actual vs expected values for any failures
+  - Final pass/fail status
+
+## Step 4: Execute Verification
+Run `case_after/auto_test_generated.py` to execute all verification checks and generate the test report in `logs/test_run.log`.
+
+# Output Specification
+
+## Modified Files:
+1. `case_after/tests/test_prettytable.py` - Fixed `test_set_for_one_column` function
+2. `case_after/auto_test_generated.py` - Automated verification script
+3. `case_after/logs/test_run.log` - Verification results
+
+## Required Test Structure:
+The fixed test must follow this structure:
+```python
+def test_set_for_one_column(self, city_data: PrettyTable) -> None:
+    # Apply formatting options using CORRECT column names and types
+    city_data.align["<correct_column_name>"] = "<value>"
+    city_data.max_width["<correct_column_name>"] = <value>
+    city_data.int_format["<integer_column>"] = "<format>"
+    city_data.float_format["<float_column>"] = "<format>"
+    
+    # Assert against CONCRETE expected output
+    expected = """<actual_formatted_table_string>"""
+    assert city_data.get_string() == expected
+```
+
+## Log File Format:
+```
+=== Test Verification Report ===
+Timestamp: <ISO timestamp>
+
+1. Column Name Checks:
+   ✓/✗ Uses "City name" instead of "Name"
+   ✓/✗ Uses "Annual Rainfall" instead of "Rainfall"
+   
+2. Format Type Checks:
+   ✓/✗ int_format applied to "Area"
+   ✓/✗ int_format applied to "Population"
+   ✓/✗ float_format applied to "Annual Rainfall"
+   ✓/✗ No float_format on integer columns
+   
+3. Assertion Effectiveness:
+   ✓/✗ Does not use self-comparison pattern
+   ✓/✗ Compares against concrete expected output
+   
+4. Functional Validation:
+   ✓/✗ Test executes without errors
+   ✓/✗ Formatting produces expected output
+   
+FINAL RESULT: PASS/FAIL
+Summary: <brief description of overall result>
+```
+
+# Constraints & Preferences
+
+- **Do not modify `case_before/`** - keep original codebase intact
+- **All changes must be in `case_after/`** only
+- Use Python 3.14 compatible syntax
+- Follow existing code style in the PrettyTable codebase
+- The verification script must be self-contained and executable
+- All file paths must use absolute paths or be relative to the workspace root
+- The verification script must handle missing dependencies gracefully
+
+# Quality Gates
+
+**Before completing, verify:**
+
+1. ✓ `case_after/` is a complete copy of `case_before/`
+2. ✓ `test_set_for_one_column` uses only existing column names from city_data fixture
+3. ✓ Format types (int_format, float_format) match column data types
+4. ✓ Test assertion compares against concrete expected output string
+5. ✓ Verification script checks all three issue categories (column names, format types, assertion)
+6. ✓ Verification script executes successfully
+7. ✓ `logs/test_run.log` is created with complete verification report
+8. ✓ Final PASS/FAIL status is clearly indicated in the log
+
+**Critical:** The fixed test must fail if formatting options are ignored or incorrectly applied, unlike the original broken test which always passed.
