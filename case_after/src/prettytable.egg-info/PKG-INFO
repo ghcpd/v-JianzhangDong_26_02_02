@@ -11,18 +11,16 @@ Requires-Dist: pytest; extra == "tests"
 Requires-Dist: pytest-cov; extra == "tests"
 Requires-Dist: pytest-lazy-fixtures; extra == "tests"
 
-# PrettyTable Issue #426 - Test Case (After Fix)
+# PrettyTable Issue #426 - Test Case (Before Fix)
 
-This is a minimal reproducible case showing the fixed version of `test_set_for_one_column` with correct column names and proper assertions.
+This is a minimal reproducible case for the issue where `test_set_for_one_column` uses incorrect column names that don't exist in the table.
 
-## The Fix
+## The Issue
 
-The test in `tests/test_prettytable.py` has been corrected:
-1. Uses "Annual Rainfall" instead of "Rainfall"
-2. Uses "City name" instead of "Name"
-3. Applies `int_format` to "Area" (which is an integer) instead of `float_format`
-4. Applies `float_format` to "Annual Rainfall" (which is a float)
-5. Added proper assertion to verify the formatting actually works
+The test in `tests/test_prettytable.py` has these problems:
+1. Uses "Rainfall" instead of "Annual Rainfall"
+2. Uses "Name" instead of "City name"
+3. Applies `float_format` to "Area" which is an integer column
 
 ## Setup
 
@@ -36,7 +34,4 @@ pytest tests/test_prettytable.py::TestColumnOptions::test_set_for_one_column -v
 
 ## Expected Behavior
 
-The test should pass, verifying that:
-- Column names are correctly referenced
-- Formatting options are applied to the correct columns
-- The output matches the expected formatted table
+The test should fail or pass with warnings because the column names don't exist, and the formatting options have no effect.
